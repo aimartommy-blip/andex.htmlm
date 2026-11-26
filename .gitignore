@@ -1,35 +1,941 @@
-# Gradle files
-.gradle/
-build/
-.kotlin/
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SERVICEVIP507 | Experiencia, Responsabilidad y Perfeccionismo en Panamá</title>
+  <style>
+    :root {
+      --bg-dark: #0e0f12;
+      --bg-card: #16181d;
+      --bg-card-hover: #1d2027;
+      --gold: #d8b47c;
+      --gold-bright: #ecd0a2;
+      --gold-dark: #9c7a48;
+      --text-main: #f4f1ea;
+      --text-muted: #b3aea4;
+      --border-gold: rgba(216, 180, 124, 0.28);
+      --whatsapp: #25d366;
+    }
 
-# Local configuration file (sdk path, etc)
-local.properties
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-# Log/OS Files
-*.log
+    html {
+      scroll-behavior: smooth;
+    }
 
-# Android Studio generated files and folders
-captures/
-.externalNativeBuild/
-.cxx/
-*.aab
-*.apk
-output-metadata.json
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
 
-# IntelliJ
-*.iml
-.idea/
-misc.xml
-deploymentTargetDropDown.xml
-render.experimental.xml
+    /* Encabezado y navegación */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(14, 15, 18, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-gold);
+    }
 
-# Keystore files
-*.jks
-*.keystore
+    .nav-container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
 
-# Google Services (e.g. APIs or Firebase)
-google-services.json
+    .brand-link {
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+    }
 
-# Android Profiling
-*.hprof
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .nav-links a {
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 600;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold-bright);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-wa {
+      background-color: var(--whatsapp);
+      color: #0b1410;
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 10px 15px;
+      border-radius: 8px;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .nav-cta {
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold), var(--gold-dark));
+      color: #111;
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 10px 16px;
+      border-radius: 8px;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    /* Hero / Menú principal */
+    .hero {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 58px 20px 44px;
+      text-align: center;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      padding: 6px 15px;
+      border: 1px solid var(--border-gold);
+      border-radius: 999px;
+      color: var(--gold-bright);
+      font-size: 0.85rem;
+      letter-spacing: 0.5px;
+      margin-bottom: 18px;
+      background: rgba(216, 180, 124, 0.08);
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      line-height: 1.15;
+      margin-bottom: 16px;
+      color: var(--text-main);
+    }
+
+    .hero h1 span {
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      max-width: 690px;
+      margin: 0 auto 24px;
+      color: var(--text-muted);
+      font-size: 1.05rem;
+    }
+
+    .hero-pillars {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 30px;
+    }
+
+    .pillar-chip {
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-bright);
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pillar-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--gold-bright);
+      display: inline-block;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold), var(--gold-dark));
+      color: #111;
+      font-weight: 700;
+      padding: 14px 24px;
+      border-radius: 10px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-whatsapp {
+      background-color: var(--whatsapp);
+      color: #0b1410;
+      font-weight: 700;
+      padding: 14px 24px;
+      border-radius: 10px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Secciones */
+    section {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 44px 20px;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+      color: var(--gold-bright);
+      margin-bottom: 10px;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    /* Servicios */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+    }
+
+    .service-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: 14px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .service-card:hover {
+      background: var(--bg-card-hover);
+      transform: translateY(-3px);
+    }
+
+    .service-card h3 {
+      color: var(--text-main);
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+    }
+
+    .service-card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .btn-quote-service {
+      align-self: flex-start;
+      background: transparent;
+      color: var(--gold-bright);
+      border: 1px solid var(--border-gold);
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    .btn-quote-service:hover {
+      background: rgba(216, 180, 124, 0.14);
+    }
+
+    /* Sección de Referencias de Trabajos y Equipo */
+    .trust-banner {
+      background: linear-gradient(145deg, #16181d, #111317);
+      border: 1px solid var(--border-gold);
+      border-radius: 18px;
+      padding: 36px 24px;
+    }
+
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 18px;
+      margin-bottom: 30px;
+    }
+
+    .trust-item {
+      background: rgba(14, 15, 18, 0.78);
+      border: 1px solid rgba(216, 180, 124, 0.22);
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .trust-tag {
+      display: inline-block;
+      color: var(--gold-bright);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .trust-item h3 {
+      font-size: 1.1rem;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    .trust-item p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .reviews-title {
+      text-align: center;
+      color: var(--gold-bright);
+      font-size: 1.25rem;
+      margin-bottom: 18px;
+    }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+
+    .review-card {
+      background: #0e0f12;
+      border: 1px solid rgba(216, 180, 124, 0.2);
+      border-radius: 12px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .review-stars {
+      color: var(--gold-bright);
+      font-size: 0.95rem;
+      letter-spacing: 2px;
+      margin-bottom: 6px;
+    }
+
+    .review-text {
+      color: var(--text-main);
+      font-size: 0.94rem;
+      font-style: italic;
+    }
+
+    .review-meta {
+      border-top: 1px solid rgba(216, 180, 124, 0.14);
+      padding-top: 10px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .review-meta strong {
+      color: var(--gold-bright);
+      display: block;
+    }
+
+    /* Caja de comentarios de usuarios */
+    .comments-wrapper {
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: 18px;
+      padding: 32px 24px;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .rating-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .star-btn {
+      background: #0e0f12;
+      border: 1px solid rgba(216, 180, 124, 0.3);
+      color: var(--text-muted);
+      padding: 8px 13px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      font-weight: 700;
+      transition: all 0.15s ease;
+    }
+
+    .star-btn.active {
+      border-color: var(--gold-bright);
+      color: var(--gold-bright);
+      background: rgba(216, 180, 124, 0.14);
+    }
+
+    textarea {
+      width: 100%;
+      padding: 13px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(216, 180, 124, 0.25);
+      background: #0e0f12;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.98rem;
+      min-height: 95px;
+      resize: vertical;
+    }
+
+    textarea:focus {
+      outline: none;
+      border-color: var(--gold-bright);
+    }
+
+    .comment-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 6px;
+    }
+
+    .comment-status {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: rgba(37, 211, 102, 0.12);
+      border: 1px solid rgba(37, 211, 102, 0.4);
+      color: #b7f7ce;
+      font-size: 0.9rem;
+      display: none;
+    }
+
+    .comments-list {
+      margin-top: 28px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(216, 180, 124, 0.2);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .comments-count {
+      font-size: 0.95rem;
+      color: var(--gold-bright);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .comment-item {
+      background: #0e0f12;
+      border: 1px solid rgba(216, 180, 124, 0.18);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+
+    .comment-item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+
+    .comment-author {
+      color: var(--text-main);
+      font-weight: 700;
+      font-size: 0.96rem;
+    }
+
+    .comment-badge {
+      font-size: 0.78rem;
+      color: var(--gold-bright);
+      background: rgba(216, 180, 124, 0.1);
+      border: 1px solid rgba(216, 180, 124, 0.25);
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .comment-stars {
+      color: var(--gold-bright);
+      font-size: 0.88rem;
+      letter-spacing: 1.5px;
+      margin-bottom: 6px;
+    }
+
+    .comment-body {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      white-space: pre-line;
+    }
+
+    .comment-date {
+      font-size: 0.78rem;
+      color: #848078;
+      margin-top: 8px;
+    }
+
+    /* Formulario corto de cotización */
+    .quote-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: 18px;
+      padding: 30px 24px;
+      max-width: 620px;
+      margin: 0 auto;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    label {
+      font-size: 0.9rem;
+      color: var(--gold-bright);
+      font-weight: 600;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 13px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(216, 180, 124, 0.25);
+      background: #0e0f12;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.98rem;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--gold-bright);
+    }
+
+    .form-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .direct-wa-divider {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      margin: 4px 0;
+    }
+
+    .btn-outline-wa {
+      width: 100%;
+      padding: 13px 20px;
+      border-radius: 10px;
+      border: 1px solid rgba(37, 211, 102, 0.55);
+      background: rgba(37, 211, 102, 0.08);
+      color: #8df5b3;
+      font-weight: 700;
+      text-align: center;
+      text-decoration: none;
+      font-size: 0.96rem;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border-gold);
+      padding: 36px 20px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      margin-top: 28px;
+    }
+
+    .footer-logo {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+
+    .footer-phone {
+      color: var(--gold-bright);
+      text-decoration: none;
+      font-weight: 700;
+      display: inline-block;
+      margin-top: 6px;
+    }
+
+    /* Botón flotante WhatsApp */
+    .floating-wa {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 60;
+      background-color: var(--whatsapp);
+      color: #0b1410;
+      font-weight: 700;
+      text-decoration: none;
+      padding: 13px 18px;
+      border-radius: 999px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      font-size: 0.92rem;
+    }
+
+    @media (max-width: 780px) {
+      .nav-links {
+        display: none;
+      }
+      .nav-cta {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <a href="#" class="brand-link" aria-label="SERVICEVIP507 Inicio">
+        <svg width="215" height="52" viewBox="0 0 440 105" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo SERVICEVIP507">
+          <defs>
+            <linearGradient id="goldGradHeader" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#f2d7aa" />
+              <stop offset="50%" stop-color="#d4ae72" />
+              <stop offset="100%" stop-color="#96733f" />
+            </linearGradient>
+          </defs>
+          <path d="M202 8 C193 8 187 14 187 21 C187 28 193 32 202 34 C210 36 213 39 213 43 C213 48 208 51 201 51 C195 51 190 49 186 46 L182 53 C187 57 194 59 201 59 C213 59 222 52 222 42 C222 34 216 29 206 27 C199 25 196 23 196 20 C196 17 199 15 204 15 C209 15 213 17 217 19 L221 12 C216 9 210 8 202 8 Z" fill="url(#goldGradHeader)" />
+          <path d="M228 12 L252 58 L260 58 L284 12 L274 12 L256 47 L238 12 Z" fill="url(#goldGradHeader)" />
+          <path d="M208 38 C196 46 186 53 176 53 C169 53 165 49 165 44 C165 38 170 34 176 34 C181 34 184 37 185 41 L193 38 C191 31 184 26 176 26 C165 26 157 34 157 44 C157 54 165 61 176 61 C188 61 200 53 212 44 Z" fill="url(#goldGradHeader)" />
+          <text x="220" y="84" text-anchor="middle" fill="#f4f1ea" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="24" letter-spacing="3.5">SERVICEVIP<tspan fill="#ecd0a2">507</tspan></text>
+          <path d="M110 98 Q220 74 330 98" fill="none" stroke="url(#goldGradHeader)" stroke-width="2.5" stroke-linecap="round" />
+        </svg>
+      </a>
+
+      <nav class="nav-links" aria-label="Menú principal">
+        <a href="#servicios">Servicios</a>
+        <a href="#referencias">Referencias</a>
+        <a href="#comentarios">Comentarios</a>
+        <a href="#cotizar">Cotizar</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#comentarios" class="nav-cta">Comentarios</a>
+        <a id="navWaLink" href="#" target="_blank" rel="noopener" class="nav-wa">WhatsApp</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-badge">Panamá • +507 6564-4869</div>
+      <h1>Equipo con experiencia, responsable y perfeccionista en <span>SERVICEVIP507</span></h1>
+      <p>
+        Transformamos y reparamos tu hogar con precisión en cada detalle. Escríbenos directamente y recibe tu cotización personalizada sin compromiso.
+      </p>
+
+      <div class="hero-pillars">
+        <span class="pillar-chip"><span class="pillar-dot"></span>Experiencia comprobada</span>
+        <span class="pillar-chip"><span class="pillar-dot"></span>100% Responsables</span>
+        <span class="pillar-chip"><span class="pillar-dot"></span>Acabados perfeccionistas</span>
+      </div>
+
+      <div class="hero-actions">
+        <a id="heroWaLink" href="#" target="_blank" rel="noopener" class="btn-whatsapp">Escribir directo al WhatsApp</a>
+        <a href="#cotizar" class="btn-primary">Cotización rápida</a>
+      </div>
+    </section>
+
+    <section id="servicios">
+      <div class="section-header">
+        <h2>Nuestros servicios</h2>
+        <p>Elige lo que necesitas y solicita tu cotización en segundos.</p>
+      </div>
+
+      <div class="services-grid">
+        <article class="service-card">
+          <div>
+            <h3>Gypsum y acabados</h3>
+            <p>Cielos rasos, divisiones, cajillas de luz, reparaciones y detalles finos en gypsum.</p>
+          </div>
+          <button type="button" class="btn-quote-service" data-service="Gypsum y acabados">Cotizar este servicio</button>
+        </article>
+
+        <article class="service-card">
+          <div>
+            <h3>Pintura general</h3>
+            <p>Pintura interior y exterior, resanes, preparación de paredes y renovación completa.</p>
+          </div>
+          <button type="button" class="btn-quote-service" data-service="Pintura general">Cotizar este servicio</button>
+        </article>
+
+        <article class="service-card">
+          <div>
+            <h3>Electricidad básica</h3>
+            <p>Luminarias, tomacorrientes, interruptores, diagnósticos y mejoras eléctricas seguras.</p>
+          </div>
+          <button type="button" class="btn-quote-service" data-service="Electricidad básica">Cotizar este servicio</button>
+        </article>
+
+        <article class="service-card">
+          <div>
+            <h3>Plomería y mantenimiento</h3>
+            <p>Fugas, grifería, lavamanos, sanitarios y mantenimiento preventivo para tu propiedad.</p>
+          </div>
+          <button type="button" class="btn-quote-service" data-service="Plomería y mantenimiento">Cotizar este servicio</button>
+        </article>
+      </div>
+    </section>
+
+    <!-- Sección estratégica de Referencias de Trabajos y Equipo -->
+    <section id="referencias">
+      <div class="trust-banner">
+        <div class="section-header" style="margin-bottom: 24px;">
+          <h2>Referencias de nuestros trabajos</h2>
+          <p>La satisfacción de quienes ya confiaron en SERVICEVIP507 respalda nuestra experiencia, responsabilidad y perfeccionismo.</p>
+        </div>
+
+        <div class="trust-grid">
+          <div class="trust-item">
+            <span class="trust-tag">Experiencia</span>
+            <h3>Dominio técnico real</h3>
+            <p>Años de práctica resolviendo remodelaciones, instalaciones y reparaciones residenciales con criterio profesional.</p>
+          </div>
+
+          <div class="trust-item">
+            <span class="trust-tag">Responsabilidad</span>
+            <h3>Compromiso y puntualidad</h3>
+            <p>Llegamos a la hora acordada, protegemos tus muebles y dejamos todo limpio y ordenado al finalizar cada jornada.</p>
+          </div>
+
+          <div class="trust-item">
+            <span class="trust-tag">Perfeccionismo</span>
+            <h3>Terminaciones impecables</h3>
+            <p>Revisamos cada corte, nivel, línea de pintura y conexión eléctrica hasta lograr un acabado limpio y duradero.</p>
+          </div>
+        </div>
+
+        <h3 class="reviews-title">Experiencias de clientes con nuestros trabajos</h3>
+
+        <div class="reviews-grid">
+          <article class="review-card">
+            <div>
+              <div class="review-stars">★★★★★</div>
+              <p class="review-text">“Instalaron cielo raso de gypsum y luces en toda la sala. Muy responsables con el horario y sumamente perfeccionistas en los bordes y el masillado.”</p>
+            </div>
+            <div class="review-meta">
+              <strong>Trabajo de Gypsum e Iluminación</strong>
+              Cliente residencial • Ciudad de Panamá
+            </div>
+          </article>
+
+          <article class="review-card">
+            <div>
+              <div class="review-stars">★★★★★</div>
+              <p class="review-text">“Se nota la experiencia desde que revisan el trabajo. Resanaron y pintaron toda la casa sin manchar nada y entregaron exactamente el día prometido.”</p>
+            </div>
+            <div class="review-meta">
+              <strong>Pintura Interior y Resanes</strong>
+              Cliente residencial • Panamá Este
+            </div>
+          </article>
+
+          <article class="review-card">
+            <div>
+              <div class="review-stars">★★★★★</div>
+              <p class="review-text">“Corrigieron unas fallas eléctricas y cambiaron grifería en los baños. Trabajan con mucho orden, honestidad y atención al más mínimo detalle.”</p>
+            </div>
+            <div class="review-meta">
+              <strong>Electricidad y Plomería</strong>
+              Cliente residencial • San Miguelito
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Caja de comentarios para visitantes -->
+    <section id="comentarios">
+      <div class="section-header">
+        <h2>Deja tu comentario</h2>
+        <p>¿Ya trabajaste con SERVICEVIP507 o quieres dejar tu opinión sobre nuestro servicio? Escríbela aquí.</p>
+      </div>
+
+      <div class="comments-wrapper">
+        <form id="commentForm">
+          <div class="form-group">
+            <label for="commentAuthor">Tu nombre</label>
+            <input type="text" id="commentAuthor" placeholder="Ej. Luis Martínez" required />
+          </div>
+
+          <div class="form-group">
+            <label for="commentService">Servicio realizado (opcional)</label>
+            <select id="commentService">
+              <option value="Gypsum y acabados">Gypsum y acabados</option>
+              <option value="Pintura general">Pintura general</option>
+              <option value="Electricidad básica">Electricidad básica</option>
+              <option value="Plomería y mantenimiento">Plomería y mantenimiento</option>
+              <option value="Atención general">Atención general</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Calificación</label>
+            <div class="rating-row" id="ratingButtons">
+              <button type="button" class="star-btn active" data-stars="5">★★★★★ (5)</button>
+              <button type="button" class="star-btn" data-stars="4">★★★★☆ (4)</button>
+              <button type="button" class="star-btn" data-stars="3">★★★☆☆ (3)</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="commentText">Tu comentario</label>
+            <textarea id="commentText" placeholder="Cuéntanos qué tal te pareció el trabajo, la puntualidad y el acabado..." required></textarea>
+          </div>
+
+          <div class="comment-actions">
+            <button type="submit" class="btn-primary">Publicar comentario</button>
+            <button type="button" id="sendCommentWaBtn" class="btn-outline-wa" style="width: auto;">También enviarlo por WhatsApp</button>
+          </div>
+
+          <div id="commentStatus" class="comment-status"></div>
+        </form>
+
+        <div class="comments-list">
+          <div class="comments-count" id="commentsCount">Comentarios recientes (3)</div>
+          <div id="commentsContainer"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Formulario corto + acceso directo a WhatsApp -->
+    <section id="cotizar">
+      <div class="section-header">
+        <h2>Pide tu cotización ahora</h2>
+        <p>Solo dinos lo básico o abre el chat directo para conversar al instante.</p>
+      </div>
+
+      <div class="quote-box">
+        <form id="quoteForm">
+          <div class="form-group">
+            <label for="nombre">Tu nombre</label>
+            <input type="text" id="nombre" name="nombre" placeholder="Ej. Ana Rodríguez" required />
+          </div>
+
+          <div class="form-group">
+            <label for="servicio">¿Qué servicio necesitas?</label>
+            <select id="servicio" name="servicio" required>
+              <option value="Gypsum y acabados">Gypsum y acabados</option>
+              <option value="Pintura general">Pintura general</option>
+              <option value="Electricidad básica">Electricidad básica</option>
+              <option value="Plomería y mantenimiento">Plomería y mantenimiento</option>
+              <option value="Varios servicios / Otro">Varios servicios / Otro</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="zona">Ubicación o detalle breve (opcional)</label>
+            <input type="text" id="zona" name="zona" placeholder="Ej. Panamá Este, pintar sala y recámara..." />
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn-whatsapp">Enviar solicitud por WhatsApp</button>
+            <div class="direct-wa-divider">¿Prefieres escribir sin llenar nada?</div>
+            <a id="directFormWaLink" href="#" target="_blank" rel="noopener" class="btn-outline-wa">
+              Ir directo al WhatsApp (+507 6564-4869)
+            </a>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-logo">
+      <svg width="200" height="48" viewBox="0 0 440 105" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="SERVICEVIP507">
+        <path d="M202 8 C193 8 187 14 187 21 C187 28 193 32 202 34 C210 36 213 39 213 43 C213 48 208 51 201 51 C195 51 190 49 186 46 L182 53 C187 57 194 59 201 59 C213 59 222 52 222 42 C222 34 216 29 206 27 C199 25 196 23 196 20 C196 17 199 15 204 15 C209 15 213 17 217 19 L221 12 C216 9 210 8 202 8 Z" fill="#d4ae72" />
+        <path d="M228 12 L252 58 L260 58 L284 12 L274 12 L256 47 L238 12 Z" fill="#d4ae72" />
+        <path d="M208 38 C196 46 186 53 176 53 C169 53 165 49 165 44 C165 38 170 34 176 34 C181 34 184 37 185 41 L193 38 C191 31 184 26 176 26 C165 26 157 34 157 44 C157 54 165 61 176 61 C188 61 200 53 212 44 Z" fill="#d4ae72" />
+        <text x="220" y="84" text-anchor="middle" fill="#f4f1ea" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="24" letter-spacing="3.5">SERVICEVIP<tspan fill="#ecd0a2">507</tspan></text>
+      </svg>
+    </div>
+    <p><strong>SERVICEVIP507</strong> — Experiencia, responsabilidad y perfeccionismo en Panamá.</p>
+    <a id="footerWaLink" href="#" target="_blank" rel="noopener" class="footer-phone">WhatsApp: +507 6564-4869</a>
+  </footer>
+
+  <a id="floatingWaLink" href="#" target="_blank" rel="noopener" class="floating-wa">WhatsApp</a>
+
+  <script>
+    const WHATSAPP_NUMBER = "50765644869";
+
+    function buildWhatsAppUrl(customMessage) {
+      const text = encodeURIComponent(
+        customMessage || "Hola SERVICEVIP507, quiero solicitar una cotización."
+      );
+      return `https://wa.me/${WHATSAPP_NUMBER}?text=${text}`;
+    }
+
+    const defaultWa = buildWhatsAppUrl("Hola SERVICEVIP507, me gustaría solicitar una cotización.");
+    ["navWaLink", "heroWaLink", "directFormWaLink", "footerWaLink", "floatingWaLink"].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.href = defaultWa;
+    });
+
+    document.querySelectorAll(".btn-quote-service").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const serviceName = btn.getAttribute("data-service");
+        document.getElementById("servicio").value = serviceName;
+        document.getElementById("cotizar").scrollIntoView({ behavior: "smooth" });
+        document.getElementById("nombre").focus();
+      });
+    });
+
+    document.getElementById("quoteForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const nombre = document.getElementById("nombre").value.trim();
+      const servicio = document.getElementById("servicio").value;
+      
+
